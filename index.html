@@ -4,9 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#17140f">
-<title>KwAzures · about me</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Son Tran — a quiet corner of the internet. Developer, night owl, coffee-powered.">
+<title>Son Tran · about me</title>
 
-<!-- Google Fonts (Fraunces = display, Inter = body) -->
+<!--
+  🔧 THE EXACT SECTION THAT HID YOUR PAGE (v1):
+      CSS:    .reveal { opacity: 0; transform: translateY(14px); }
+      JS:     new IntersectionObserver(...) → adds class "in" to show content
+  Brave's shields blocked that script → header showed, everything else stayed at opacity:0.
+
+  ✅ FIXED HERE: no element is hidden by default. All motion is pure CSS load-in
+  animation (see "ENTRANCE MOTION" at the bottom of the CSS). Scroll-gated reveals
+  were removed completely. With JavaScript fully blocked, every section still shows.
+
+  ⚠️ If you still see the old blank page after uploading: GitHub Pages caches ~10 min.
+  Open it with a cache-buster once:  https://kwazures.github.io/?v=3
+-->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +29,7 @@
 <style>
 /* ════════════════════════════════════════════════════════════
    🎨  C H A N G E   Y O U R   F O N T S   H E R E
-   Edit the two lines below — the whole site updates at once.
+   Edit these two lines — the whole site updates at once.
    ════════════════════════════════════════════════════════════ */
 :root{
   --font-body:    "Inter", system-ui, -apple-system, sans-serif;
@@ -28,36 +43,47 @@
   --line-2:     rgba(233,222,203,.17);
   --text:       #eae3d5;
   --dim:        #a89d8c;
-  --faint:      #756c5e;
-  --accent:     #d9a15f;                 /* warm amber */
+  --faint:      #8a8071;
+  --accent:     #d9a15f;
   --accent-2:   #e9bd86;
   --accent-dim: rgba(217,161,95,.12);
+  --sage:       #a4c294;
 
   --ease: cubic-bezier(.22,.61,.2,1);
 }
 
 /* ── reset & base ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-color:#3b3325 var(--bg);scrollbar-width:thin}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font-body);          /* ← body font, one place only */
-  font-size:16px;
-  line-height:1.75;
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;line-height:1.75;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+[hidden]{display:none!important}
 ::selection{background:var(--accent-dim);color:var(--accent-2)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-/* ── ambient warm glow + soft film grain (cozy texture) ── */
+/* ── scrollbar in the page's own palette ── */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#3b3325;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#8a6a3c}
+
+/* ── ambient warm glow + soft film grain (decor only, never covers content) ── */
 .glow{
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  position:fixed;inset:-40px;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(620px 420px at 72% -6%, rgba(217,161,95,.075), transparent 70%),
-    radial-gradient(520px 420px at 6% 104%, rgba(122,92,60,.07), transparent 70%);
+    radial-gradient(620px 420px at 72% -6%, rgba(217,161,95,.08), transparent 70%),
+    radial-gradient(520px 420px at 6% 104%, rgba(122,92,60,.075), transparent 70%),
+    radial-gradient(400px 300px at 90% 60%, rgba(164,194,148,.035), transparent 70%);
+  animation:drift 30s ease-in-out infinite alternate;
 }
+@keyframes drift{to{transform:translate3d(0,-26px,0) scale(1.04)}}
 .grain{
   position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
@@ -68,30 +94,33 @@ img{display:block;max-width:100%}
   position:sticky;top:0;z-index:20;
   display:flex;align-items:center;gap:10px;
   padding:13px 22px;
-  background:rgba(23,20,15,.82);
+  background:rgba(23,20,15,.85);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .mark{font-size:15px}
-.top-name{font-size:14px;font-weight:600;letter-spacing:.02em}
+.top-name{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--text);text-decoration:none}
 .top-status{
   margin-left:auto;display:flex;align-items:center;gap:7px;
   font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#a4c294;animation:pulse 2.8s ease-out infinite}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:pulse 2.8s ease-out infinite}
 @keyframes pulse{
   0%{box-shadow:0 0 0 0 rgba(164,194,148,.45)}
   70%{box-shadow:0 0 0 7px rgba(164,194,148,0)}
   100%{box-shadow:0 0 0 0 rgba(164,194,148,0)}
 }
+/* reading-progress hairline — decorative only; invisible if unsupported */
+.progress{
+  position:absolute;left:0;bottom:-1px;height:2px;width:100%;
+  transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
 
 /* ── layout ── */
 .wrap{max-width:620px;margin:0 auto;padding:56px 22px 40px}
-.block{margin:0 0 78px}
-.hr{
-  border:none;height:1px;margin:0 0 78px;
-  background:linear-gradient(90deg,transparent,var(--line-2),transparent);
-}
+.block{margin:0 0 78px;scroll-margin-top:72px}
+.hr{border:none;height:1px;margin:0 0 78px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
 .kicker{
   display:flex;align-items:center;gap:10px;
   font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
@@ -102,21 +131,17 @@ img{display:block;max-width:100%}
 /* ── hero / profile ── */
 .hero{text-align:center;margin-bottom:70px}
 .pfp-wrap{position:relative;width:132px;height:132px;margin:0 auto 26px}
-.ring{
-  position:absolute;inset:-11px;border-radius:50%;
-  border:1px dashed rgba(217,161,95,.35);
-  animation:spin 55s linear infinite;
-}
+.ring{position:absolute;inset:-11px;border-radius:50%;border:1px dashed rgba(217,161,95,.35);animation:spin 55s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pfp{
   width:100%;height:100%;object-fit:cover;border-radius:50%;
-  border:3px solid #2d2619;
+  border:3px solid #2d2619;background:var(--card);
   box-shadow:0 0 0 1px var(--line-2), 0 14px 42px -14px rgba(0,0,0,.75), 0 0 70px -12px var(--accent-dim);
   animation:breathe 7s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
 .name{
-  font-family:var(--font-display);        /* ← display font */
+  font-family:var(--font-display);
   font-weight:500;font-size:clamp(2.1rem,8vw,2.8rem);
   letter-spacing:-.01em;line-height:1.15;
 }
@@ -125,13 +150,8 @@ img{display:block;max-width:100%}
 .meta .sep{margin:0 6px;color:var(--accent);opacity:.7}
 
 /* ── bio ── */
-.lead{
-  font-size:19px;line-height:1.75;color:var(--text);margin-bottom:18px;
-}
-.hl{
-  background:linear-gradient(transparent 62%, var(--accent-dim) 62%);
-  color:var(--accent-2);padding:0 2px;
-}
+.lead{font-size:19px;line-height:1.75;margin-bottom:18px}
+.hl{background:linear-gradient(transparent 62%, var(--accent-dim) 62%);color:var(--accent-2);padding:0 2px}
 .body-text{color:var(--dim);font-size:15.5px}
 
 /* ── right-now cards ── */
@@ -145,48 +165,34 @@ img{display:block;max-width:100%}
 .now dt{
   display:flex;align-items:center;gap:7px;
   font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:8px;
+  color:var(--dim);margin-bottom:8px;
 }
 .now dt::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.now dd{font-size:14px;line-height:1.55;color:var(--text)}
+.now dd{font-size:14px;line-height:1.55}
 
 /* ── tags ── */
 .tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 .tags li{
   padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;
   font-size:13.5px;color:var(--dim);
-  transition:color .3s var(--ease), border-color .3s var(--ease),
-             background .3s var(--ease), transform .3s var(--ease);
+  transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease), transform .3s var(--ease);
 }
-.tags li:hover{
-  color:var(--accent-2);border-color:var(--accent);
-  background:var(--accent-dim);transform:translateY(-2px);
-}
+.tags li:hover{color:var(--accent-2);border-color:var(--accent);background:var(--accent-dim);transform:translateY(-2px)}
 
 /* ── timeline ── */
 .timeline{list-style:none;position:relative}
 .timeline li{position:relative;padding:0 0 30px 26px}
-.timeline li::before{
-  content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--accent);
-}
-.timeline li::after{
-  content:"";position:absolute;left:4.5px;top:22px;bottom:2px;width:1px;
-  background:var(--line-2);
-}
+.timeline li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.timeline li::after{content:"";position:absolute;left:4.5px;top:22px;bottom:2px;width:1px;background:var(--line-2)}
 .timeline li:last-child{padding-bottom:0}
 .timeline li:last-child::after{display:none}
-.tl-year{
-  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--accent);
-}
+.tl-year{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .timeline p{margin-top:3px;font-size:14.5px;color:var(--dim)}
 
 /* ── contact ── */
 .contact-lead{font-size:15px;color:var(--dim);margin-bottom:18px}
 .mail{
-  display:inline-block;
-  font-family:var(--font-display);        /* ← display font */
+  display:inline-block;font-family:var(--font-display);
   font-size:clamp(1.45rem,6.2vw,2.05rem);font-weight:500;
   color:var(--text);text-decoration:none;overflow-wrap:anywhere;
   background-image:linear-gradient(var(--accent),var(--accent));
@@ -194,6 +200,21 @@ img{display:block;max-width:100%}
   transition:background-size .45s var(--ease), color .3s var(--ease);
 }
 .mail:hover{background-size:100% 2px;color:var(--accent-2)}
+.contact-tools{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border:1px solid var(--line-2);border-radius:999px;
+  font-size:13px;color:var(--dim);
+  transition:color .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.chip:hover{color:var(--accent-2);border-color:var(--accent);background:var(--accent-dim)}
+.chip.ok{color:var(--sage);border-color:var(--sage)}
+.chip.bump{animation:bump .35s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.wave-float{position:absolute;left:50%;top:-8px;pointer-events:none;font-size:16px;animation:floatUp .9s ease-out forwards}
+@keyframes floatUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-36px)}}
+.wave-count{font-size:12.5px;color:var(--faint);font-style:italic}
+
 .links{list-style:none;margin-top:30px}
 .links a{
   display:flex;justify-content:space-between;align-items:center;
@@ -208,19 +229,10 @@ img{display:block;max-width:100%}
 .links a:hover .arrow{transform:translate(3px,-3px);color:var(--accent)}
 
 /* ── footer ── */
-footer{
-  border-top:1px solid var(--line);
-  padding:26px 22px 34px;text-align:center;
-  font-size:12.5px;color:var(--faint);
-}
-
-/* ── gentle fade-up reveal ── */
-.reveal{
-  opacity:0;transform:translateY(14px);
-  transition:opacity .7s var(--ease), transform .7s var(--ease);
-  transition-delay:var(--d,0s);
-}
-.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center;font-size:12.5px;color:var(--faint)}
+footer .quiet{margin-top:6px;font-size:11.5px;letter-spacing:.06em}
+.to-top{display:inline-block;margin-top:14px;color:var(--dim);text-decoration:none;font-size:12.5px;transition:color .3s var(--ease)}
+.to-top:hover{color:var(--accent-2)}
 
 /* ── small phones ── */
 @media (max-width:370px){
@@ -228,64 +240,82 @@ footer{
   .wrap{padding-left:18px;padding-right:18px}
 }
 
-/* ── respect reduced-motion ── */
+/* ════════════════════════════════════════════════════════════
+   ✅ ENTRANCE MOTION — THE FIXED SECTION
+   Old (broken): .reveal{opacity:0} + IntersectionObserver script.
+   New (safe):   content is visible by default; this is a one-shot
+   CSS load-in animation. No JS, no scroll gating, nothing can
+   leave the page blank. Delays max out at ~0.5s.
+   ════════════════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .7s var(--ease) both;animation-delay:var(--d,0s)}
+
+/* progress hairline gets a real scroll timeline only where supported */
+@supports (animation-timeline: scroll(root)){
+  .progress{animation:grow 1ms linear both;animation-timeline:scroll(root)}
+}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ── respect reduced-motion: everything simply appears ── */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1!important;transform:none!important}
+  .progress{display:none}
 }
 </style>
 </head>
 
-<body>
+<body id="top">
 <div class="glow" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ✏️ top bar — your name / status -->
 <header class="top">
   <span class="mark" aria-hidden="true">☕</span>
-  <span class="top-name">Son Tran</span>
+  <a class="top-name" href="#top">Son Tran</a>
   <span class="top-status"><i class="dot"></i>cozy &amp; coding</span>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main class="wrap">
 
   <!-- ── profile ─────────────────────────────── -->
   <section class="hero" aria-label="Profile">
-    <div class="pfp-wrap reveal" style="--d:0s">
+    <div class="pfp-wrap fade" style="--d:0s">
       <span class="ring" aria-hidden="true"></span>
-      <!-- ✏️ swap this URL for your own picture -->
-      <img class="pfp" src="https://picsum.photos/seed/cozy-portrait/400/400" alt="KwAzures's profile picture">
+      <!-- ✏️ swap this URL for your own picture (falls back to initials if it fails) -->
+      <img class="pfp" src="https://picsum.photos/seed/cozy-portrait/400/400" width="132" height="132" alt="Son Tran's profile picture"
+        onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%233a2f1f%27/%3E%3Cstop offset=%271%27 stop-color=%27%23241d13%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27400%27 height=%27400%27 fill=%27url(%23g)%27/%3E%3Ctext x=%27200%27 y=%27215%27 font-family=%27Georgia,serif%27 font-size=%27150%27 fill=%27%23d9a15f%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27%3EST%3C/text%3E%3C/svg%3E'">
     </div>
-    <h1 class="name reveal" style="--d:.08s">Minh Anh</h1>
-    <p class="tagline reveal" style="--d:.16s">front-end tinkerer · night owl · powered by warm coffee</p>
-    <p class="meta reveal" style="--d:.24s">📍 Hanoi, Vietnam <span class="sep">·</span> UTC+7</p>
+    <h1 class="name fade" style="--d:.08s">Son Tran</h1>
+    <p class="tagline fade" style="--d:.16s">front-end tinkerer · night owl · powered by warm coffee</p>
+    <p class="meta fade" style="--d:.24s">📍 Hanoi, Vietnam <span class="sep">·</span> UTC+7</p>
   </section>
 
-  <hr class="hr reveal">
+  <hr class="hr fade" style="--d:.3s">
 
   <!-- ── hello ───────────────────────────────── -->
   <section class="block" aria-labelledby="k1">
-    <p class="kicker reveal" id="k1">hello, nice to meet you</p>
-    <p class="lead reveal">I'm a developer who likes <span class="hl">quiet corners</span>, clean interfaces, and software that feels like a warm room.</p>
-    <p class="body-text reveal">I care about the small things — how a button feels, how a page breathes, how dark mode can still feel soft. Most evenings you'll find me nudging pixels into place, with a cup of something warm nearby.</p>
+    <p class="kicker fade" id="k1" style="--d:.32s">hello, nice to meet you</p>
+    <p class="lead fade" style="--d:.38s">I'm a developer who likes <span class="hl">quiet corners</span>, clean interfaces, and software that feels like a warm room.</p>
+    <p class="body-text fade" style="--d:.44s">I care about the small things — how a button feels, how a page breathes, how dark mode can still feel soft. Most evenings you'll find me nudging pixels into place, with a cup of something warm nearby.</p>
   </section>
 
   <!-- ── right now ───────────────────────────── -->
   <section class="block" aria-labelledby="k2">
-    <p class="kicker reveal" id="k2">right now</p>
+    <p class="kicker fade" id="k2">right now</p>
     <dl class="now-grid">
-      <div class="now reveal" style="--d:0s"><dt>learning</dt><dd>TypeScript &amp; motion design</dd></div>
-      <div class="now reveal" style="--d:.07s"><dt>listening</dt><dd>lo-fi beats &amp; rain sounds</dd></div>
-      <div class="now reveal" style="--d:.14s"><dt>reading</dt><dd>The Design of Everyday Things</dd></div>
-      <div class="now reveal" style="--d:.21s"><dt>brewing</dt><dd>honey cinnamon tea ☕</dd></div>
+      <div class="now fade" style="--d:.04s"><dt>learning</dt><dd>TypeScript &amp; motion design</dd></div>
+      <div class="now fade" style="--d:.1s"><dt>listening</dt><dd>lo-fi beats &amp; rain sounds</dd></div>
+      <div class="now fade" style="--d:.16s"><dt>reading</dt><dd>The Design of Everyday Things</dd></div>
+      <div class="now fade" style="--d:.22s"><dt>brewing</dt><dd>honey cinnamon tea ☕</dd></div>
     </dl>
   </section>
 
   <!-- ── things i love ───────────────────────── -->
   <section class="block" aria-labelledby="k3">
-    <p class="kicker reveal" id="k3">things i love</p>
-    <ul class="tags reveal">
+    <p class="kicker fade" id="k3">things i love</p>
+    <ul class="tags fade" style="--d:.06s">
       <li>dark-mode UIs</li>
       <li>cozy games</li>
       <li>film photography</li>
@@ -299,4 +329,104 @@ footer{
 
   <!-- ── a little journey ────────────────────── -->
   <section class="block" aria-labelledby="k4">
-    <p
+    <p class="kicker fade" id="k4">a little journey</p>
+    <ol class="timeline">
+      <li class="fade" style="--d:.04s"><span class="tl-year">2021</span><p>Wrote my first “hello world” and quietly got hooked.</p></li>
+      <li class="fade" style="--d:.12s"><span class="tl-year">2023</span><p>Shipped my first real project — a tiny habit tracker I still use.</p></li>
+      <li class="fade" style="--d:.2s"><span class="tl-year">2026</span><p>Exploring creative front-end, slow living, and warm pixels.</p></li>
+    </ol>
+  </section>
+
+  <!-- ── say hi ──────────────────────────────── -->
+  <section class="block" aria-labelledby="k5">
+    <p class="kicker fade" id="k5">say hi</p>
+    <p class="contact-lead fade" style="--d:.04s">My inbox is always warm — don't be a stranger.</p>
+    <!-- ✏️ your email (edit once here; the copy button reads it automatically) -->
+    <a class="mail fade" id="mailLink" style="--d:.08s" href="mailto:hello@sontran.dev">hello@sontran.dev</a>
+    <div class="contact-tools fade" style="--d:.12s">
+      <button class="chip" id="copyEmail" type="button" hidden>⧉ copy email</button>
+      <button class="chip" id="wave" type="button" hidden>👋 send a wave</button>
+      <span class="wave-count" id="waveCount" aria-live="polite"></span>
+    </div>
+    <ul class="links">
+      <li class="fade" style="--d:.16s">
+        <a href="https://github.com/kwazures" target="_blank" rel="noopener">
+          <span>GitHub<span class="handle">@kwazures</span></span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li class="fade" style="--d:.22s">
+        <!-- ✏️ your real profile links -->
+        <a href="https://instagram.com/" target="_blank" rel="noopener">
+          <span>Instagram<span class="handle">@sontran</span></span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li class="fade" style="--d:.28s">
+        <a href="https://letterboxd.com/" target="_blank" rel="noopener">
+          <span>Letterboxd<span class="handle">@sontran</span></span><span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Son Tran · built slowly, by warm light ☕</p>
+  <p class="quiet">no trackers · no cookies · just a quiet page</p>
+  <a class="to-top" href="#top">back to the top ↑</a>
+</footer>
+
+<script>
+/* Optional extras ONLY — the page is fully readable with scripts blocked. */
+(function(){
+  try{ document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){}
+})();
+
+(function(){
+  try{
+    var btn = document.getElementById('copyEmail');
+    var mail = document.getElementById('mailLink');
+    if(!btn || !mail || !navigator.clipboard) return;
+    btn.hidden = false;
+    var label = btn.textContent, t;
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(mail.textContent.trim()).then(function(){
+        btn.textContent = 'copied ✓'; btn.classList.add('ok');
+        clearTimeout(t);
+        t = setTimeout(function(){ btn.textContent = label; btn.classList.remove('ok'); }, 1600);
+      }).catch(function(){
+        btn.textContent = 'long-press the email to copy';
+        clearTimeout(t);
+        t = setTimeout(function(){ btn.textContent = label; }, 2000);
+      });
+    });
+  }catch(e){}
+})();
+
+(function(){
+  try{
+    var btn = document.getElementById('wave');
+    var out = document.getElementById('waveCount');
+    if(!btn || !out) return;
+    btn.hidden = false;
+    var n = 0;
+    try{ n = parseInt(localStorage.getItem('st-waves') || '0', 10) || 0; }catch(e){}
+    function render(){ out.textContent = n === 0 ? 'no waves yet — go on' : n + (n === 1 ? ' wave' : ' waves') + ' from you'; }
+    render();
+    btn.addEventListener('click', function(){
+      n++;
+      try{ localStorage.setItem('st-waves', String(n)); }catch(e){}
+      render();
+      btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        var s = document.createElement('span');
+        s.className = 'wave-float'; s.textContent = '👋'; s.setAttribute('aria-hidden','true');
+        btn.appendChild(s);
+        setTimeout(function(){ s.remove(); }, 900);
+      }
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
