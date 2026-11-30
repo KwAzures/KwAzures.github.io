@@ -1,17 +1,302 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>About Me</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #000000; }
-        h1 { color: #ffffff; }
-        p { color: #ffffff; font-size: 18px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17140f">
+<title>KwAzures · about me</title>
+
+<!-- Google Fonts (Fraunces = display, Inter = body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════════════════
+   🎨  C H A N G E   Y O U R   F O N T S   H E R E
+   Edit the two lines below — the whole site updates at once.
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --font-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  /* ── cozy dark palette · warm charcoal + soft amber ── */
+  --bg:         #17140f;
+  --bg-soft:    #1d1913;
+  --card:       #221d15;
+  --line:       rgba(233,222,203,.08);
+  --line-2:     rgba(233,222,203,.17);
+  --text:       #eae3d5;
+  --dim:        #a89d8c;
+  --faint:      #756c5e;
+  --accent:     #d9a15f;                 /* warm amber */
+  --accent-2:   #e9bd86;
+  --accent-dim: rgba(217,161,95,.12);
+
+  --ease: cubic-bezier(.22,.61,.2,1);
+}
+
+/* ── reset & base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);          /* ← body font, one place only */
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+::selection{background:var(--accent-dim);color:var(--accent-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ── ambient warm glow + soft film grain (cozy texture) ── */
+.glow{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(620px 420px at 72% -6%, rgba(217,161,95,.075), transparent 70%),
+    radial-gradient(520px 420px at 6% 104%, rgba(122,92,60,.07), transparent 70%);
+}
+.grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ── top bar ── */
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:13px 22px;
+  background:rgba(23,20,15,.82);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.mark{font-size:15px}
+.top-name{font-size:14px;font-weight:600;letter-spacing:.02em}
+.top-status{
+  margin-left:auto;display:flex;align-items:center;gap:7px;
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#a4c294;animation:pulse 2.8s ease-out infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(164,194,148,.45)}
+  70%{box-shadow:0 0 0 7px rgba(164,194,148,0)}
+  100%{box-shadow:0 0 0 0 rgba(164,194,148,0)}
+}
+
+/* ── layout ── */
+.wrap{max-width:620px;margin:0 auto;padding:56px 22px 40px}
+.block{margin:0 0 78px}
+.hr{
+  border:none;height:1px;margin:0 0 78px;
+  background:linear-gradient(90deg,transparent,var(--line-2),transparent);
+}
+.kicker{
+  display:flex;align-items:center;gap:10px;
+  font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 22px;
+}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.65}
+
+/* ── hero / profile ── */
+.hero{text-align:center;margin-bottom:70px}
+.pfp-wrap{position:relative;width:132px;height:132px;margin:0 auto 26px}
+.ring{
+  position:absolute;inset:-11px;border-radius:50%;
+  border:1px dashed rgba(217,161,95,.35);
+  animation:spin 55s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pfp{
+  width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:3px solid #2d2619;
+  box-shadow:0 0 0 1px var(--line-2), 0 14px 42px -14px rgba(0,0,0,.75), 0 0 70px -12px var(--accent-dim);
+  animation:breathe 7s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.016)}}
+.name{
+  font-family:var(--font-display);        /* ← display font */
+  font-weight:500;font-size:clamp(2.1rem,8vw,2.8rem);
+  letter-spacing:-.01em;line-height:1.15;
+}
+.tagline{margin-top:10px;font-size:15px;color:var(--dim)}
+.meta{margin-top:8px;font-size:13px;color:var(--faint)}
+.meta .sep{margin:0 6px;color:var(--accent);opacity:.7}
+
+/* ── bio ── */
+.lead{
+  font-size:19px;line-height:1.75;color:var(--text);margin-bottom:18px;
+}
+.hl{
+  background:linear-gradient(transparent 62%, var(--accent-dim) 62%);
+  color:var(--accent-2);padding:0 2px;
+}
+.body-text{color:var(--dim);font-size:15.5px}
+
+/* ── right-now cards ── */
+.now-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.now{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 16px 15px;
+  transition:border-color .35s var(--ease), transform .35s var(--ease);
+}
+.now:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.now dt{
+  display:flex;align-items:center;gap:7px;
+  font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:8px;
+}
+.now dt::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.now dd{font-size:14px;line-height:1.55;color:var(--text)}
+
+/* ── tags ── */
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.tags li{
+  padding:9px 16px;border:1px solid var(--line-2);border-radius:999px;
+  font-size:13.5px;color:var(--dim);
+  transition:color .3s var(--ease), border-color .3s var(--ease),
+             background .3s var(--ease), transform .3s var(--ease);
+}
+.tags li:hover{
+  color:var(--accent-2);border-color:var(--accent);
+  background:var(--accent-dim);transform:translateY(-2px);
+}
+
+/* ── timeline ── */
+.timeline{list-style:none;position:relative}
+.timeline li{position:relative;padding:0 0 30px 26px}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+}
+.timeline li::after{
+  content:"";position:absolute;left:4.5px;top:22px;bottom:2px;width:1px;
+  background:var(--line-2);
+}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:last-child::after{display:none}
+.tl-year{
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);
+}
+.timeline p{margin-top:3px;font-size:14.5px;color:var(--dim)}
+
+/* ── contact ── */
+.contact-lead{font-size:15px;color:var(--dim);margin-bottom:18px}
+.mail{
+  display:inline-block;
+  font-family:var(--font-display);        /* ← display font */
+  font-size:clamp(1.45rem,6.2vw,2.05rem);font-weight:500;
+  color:var(--text);text-decoration:none;overflow-wrap:anywhere;
+  background-image:linear-gradient(var(--accent),var(--accent));
+  background-repeat:no-repeat;background-size:0% 2px;background-position:0 96%;
+  transition:background-size .45s var(--ease), color .3s var(--ease);
+}
+.mail:hover{background-size:100% 2px;color:var(--accent-2)}
+.links{list-style:none;margin-top:30px}
+.links a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 4px;border-bottom:1px solid var(--line);
+  color:var(--text);text-decoration:none;font-size:15px;
+  transition:color .3s var(--ease), padding-left .3s var(--ease);
+}
+.links li:first-child a{border-top:1px solid var(--line)}
+.links a:hover{color:var(--accent-2);padding-left:10px}
+.links .handle{color:var(--faint);font-size:13.5px;margin-left:10px}
+.arrow{color:var(--faint);transition:transform .3s var(--ease), color .3s var(--ease)}
+.links a:hover .arrow{transform:translate(3px,-3px);color:var(--accent)}
+
+/* ── footer ── */
+footer{
+  border-top:1px solid var(--line);
+  padding:26px 22px 34px;text-align:center;
+  font-size:12.5px;color:var(--faint);
+}
+
+/* ── gentle fade-up reveal ── */
+.reveal{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+  transition-delay:var(--d,0s);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ── small phones ── */
+@media (max-width:370px){
+  .now-grid{grid-template-columns:1fr}
+  .wrap{padding-left:18px;padding-right:18px}
+}
+
+/* ── respect reduced-motion ── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
+
 <body>
-    <h1>Hello! Mình là KwA!</h1>
-    <p>Bạn có thể gọi mình là KwA hoặc Sơn!</p>
-    <p>Chào mừng bạn đến với trang Giới thiệu cá nhân của mình.</p>
-    <p>Mình đang học cách xây dựng trang web Giới thiệu cá nhân ngay trên điện thoại Android của mình!</p>
-</body>
-</html>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ✏️ top bar — your name / status -->
+<header class="top">
+  <span class="mark" aria-hidden="true">☕</span>
+  <span class="top-name">minh anh</span>
+  <span class="top-status"><i class="dot"></i>cozy &amp; coding</span>
+</header>
+
+<main class="wrap">
+
+  <!-- ── profile ─────────────────────────────── -->
+  <section class="hero" aria-label="Profile">
+    <div class="pfp-wrap reveal" style="--d:0s">
+      <span class="ring" aria-hidden="true"></span>
+      <!-- ✏️ swap this URL for your own picture -->
+      <img class="pfp" src="https://picsum.photos/seed/cozy-portrait/400/400" alt="KwAzures's profile picture">
+    </div>
+    <h1 class="name reveal" style="--d:.08s">Minh Anh</h1>
+    <p class="tagline reveal" style="--d:.16s">front-end tinkerer · night owl · powered by warm coffee</p>
+    <p class="meta reveal" style="--d:.24s">📍 Hanoi, Vietnam <span class="sep">·</span> UTC+7</p>
+  </section>
+
+  <hr class="hr reveal">
+
+  <!-- ── hello ───────────────────────────────── -->
+  <section class="block" aria-labelledby="k1">
+    <p class="kicker reveal" id="k1">hello, nice to meet you</p>
+    <p class="lead reveal">I'm a developer who likes <span class="hl">quiet corners</span>, clean interfaces, and software that feels like a warm room.</p>
+    <p class="body-text reveal">I care about the small things — how a button feels, how a page breathes, how dark mode can still feel soft. Most evenings you'll find me nudging pixels into place, with a cup of something warm nearby.</p>
+  </section>
+
+  <!-- ── right now ───────────────────────────── -->
+  <section class="block" aria-labelledby="k2">
+    <p class="kicker reveal" id="k2">right now</p>
+    <dl class="now-grid">
+      <div class="now reveal" style="--d:0s"><dt>learning</dt><dd>TypeScript &amp; motion design</dd></div>
+      <div class="now reveal" style="--d:.07s"><dt>listening</dt><dd>lo-fi beats &amp; rain sounds</dd></div>
+      <div class="now reveal" style="--d:.14s"><dt>reading</dt><dd>The Design of Everyday Things</dd></div>
+      <div class="now reveal" style="--d:.21s"><dt>brewing</dt><dd>honey cinnamon tea ☕</dd></div>
+    </dl>
+  </section>
+
+  <!-- ── things i love ───────────────────────── -->
+  <section class="block" aria-labelledby="k3">
+    <p class="kicker reveal" id="k3">things i love</p>
+    <ul class="tags reveal">
+      <li>dark-mode UIs</li>
+      <li>cozy games</li>
+      <li>film photography</li>
+      <li>rainy-day coding</li>
+      <li>matcha lattes</li>
+      <li>night walks</li>
+      <li>stationery &amp; zines</li>
+      <li>mechanical keyboards</li>
+    </ul>
+  </section>
+
+  <!-- ── a little journey ────────────────────── -->
+  <section class="block" aria-labelledby="k4">
+    <p
