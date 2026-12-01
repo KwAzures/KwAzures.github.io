@@ -214,7 +214,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .wave-float{position:absolute;left:50%;top:-8px;pointer-events:none;font-size:16px;animation:floatUp .9s ease-out forwards}
 @keyframes floatUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-36px)}}
 .wave-count{font-size:12.5px;color:var(--faint);font-style:italic}
-
+.wave-count,
+#wave {
+  position: relative;
+  top: 12px;
+}
 .links{list-style:none;margin-top:30px}
 .links a{
   display:flex;justify-content:space-between;align-items:center;
