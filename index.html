@@ -419,40 +419,45 @@ document.querySelectorAll('a[href="#top"], #topName').forEach(function (link) {
     requestAnimationFrame(animate);
   });
 });
-let topScrollFrame;
+let topScrollFrame = null;
+let previousScrollBehavior = '';
 
-function scrollToTopFastThenSlow() {
-  cancelAnimationFrame(topScrollFrame);
+function scrollToTop() {
+  const root = document.documentElement;
+
+  if (topScrollFrame !== null) {
+    cancelAnimationFrame(topScrollFrame);
+  } else {
+    previousScrollBehavior = root.style.scrollBehavior;
+  }
+
+  root.style.scrollBehavior = 'auto';
 
   const startY = window.scrollY;
   const startTime = performance.now();
-  const duration = 700;
-  const root = document.documentElement;
-  const previousBehavior = root.style.scrollBehavior;
-
-  // Tắt smooth scrolling mặc định để animation tùy chỉnh không bị xung đột.
-  root.style.scrollBehavior = 'auto';
+  const duration = 650;
 
   function animate(now) {
     const progress = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3); // nhanh đầu, chậm dần về cuối
+    const eased = 1 - Math.pow(1 - progress, 3);
 
     window.scrollTo(0, startY * (1 - eased));
 
     if (progress < 1) {
       topScrollFrame = requestAnimationFrame(animate);
     } else {
-      root.style.scrollBehavior = previousBehavior;
+      root.style.scrollBehavior = previousScrollBehavior;
+      topScrollFrame = null;
     }
   }
 
   topScrollFrame = requestAnimationFrame(animate);
 }
 
-document.querySelectorAll('a[href="#top"]').forEach(function (link) {
-  link.addEventListener('click', function (event) {
+document.querySelectorAll('a[href="#top"], #topName').forEach(function (element) {
+  element.addEventListener('click', function (event) {
     event.preventDefault();
-    scrollToTopFastThenSlow();
+    scrollToTop();
   });
 });
 </script>
