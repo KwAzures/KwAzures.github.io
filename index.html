@@ -400,6 +400,42 @@ footer .quiet{margin-top:6px;font-size:11.5px;letter-spacing:.06em}
 document.getElementById('topName').addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+let topScrollFrame;
+
+function scrollToTopFastThenSlow() {
+  cancelAnimationFrame(topScrollFrame);
+
+  const startY = window.scrollY;
+  const startTime = performance.now();
+  const duration = 500;
+  const root = document.documentElement;
+  const previousBehavior = root.style.scrollBehavior;
+
+  // Tắt smooth scrolling mặc định để animation tùy chỉnh không bị xung đột.
+  root.style.scrollBehavior = 'auto';
+
+  function animate(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // nhanh đầu, chậm dần về cuối
+
+    window.scrollTo(0, startY * (1 - eased));
+
+    if (progress < 1) {
+      topScrollFrame = requestAnimationFrame(animate);
+    } else {
+      root.style.scrollBehavior = previousBehavior;
+    }
+  }
+
+  topScrollFrame = requestAnimationFrame(animate);
+}
+
+document.querySelectorAll('a[href="#top"]').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+    scrollToTopFastThenSlow();
+  });
+});
 </script>
 </body>
 </html>
