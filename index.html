@@ -397,8 +397,27 @@ footer .quiet{margin-top:6px;font-size:11.5px;letter-spacing:.06em}
     });
   }catch(e){}
 })();
-document.getElementById('topName').addEventListener('click', function () {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+document.querySelectorAll('a[href="#top"], #topName').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+
+    const startY = window.scrollY;
+    const startTime = performance.now();
+    const duration = 700;
+
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      window.scrollTo(0, startY * (1 - eased));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  });
 });
 let topScrollFrame;
 
@@ -407,7 +426,7 @@ function scrollToTopFastThenSlow() {
 
   const startY = window.scrollY;
   const startTime = performance.now();
-  const duration = 500;
+  const duration = 700;
   const root = document.documentElement;
   const previousBehavior = root.style.scrollBehavior;
 
