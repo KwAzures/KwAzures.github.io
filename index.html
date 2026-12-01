@@ -67,6 +67,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 [hidden]{display:none!important}
 ::selection{background:var(--accent-dim);color:var(--accent-2)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* ── scrollbar in the page's own palette ── */
 ::-webkit-scrollbar{width:10px}
